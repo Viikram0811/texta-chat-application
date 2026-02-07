@@ -16,7 +16,6 @@ export const AuthProvider = ({ children })=>{
     const [onlineUsers, setOnlineUsers] = useState([]);
     const [socket, setSocket] = useState(null);
 
-    // Check if user is authenticated and if so, set the user data and connect the socket
     const checkAuth = async () => {
         try {
             const { data } = await axios.get("/api/auth/check");
@@ -28,9 +27,6 @@ export const AuthProvider = ({ children })=>{
             toast.error(error.message)
         }
     }
-
-// Login function to handle user authentication and socket connection
-
 const login = async (state, credentials)=>{
     try {
         const { data } = await axios.post(`/api/auth/${state}`, credentials);
@@ -49,8 +45,6 @@ const login = async (state, credentials)=>{
     }
 }
 
-// Logout function to handle user logout and socket disconnection
-
     const logout = async () =>{
         localStorage.removeItem("token");
         setToken(null);
@@ -60,8 +54,6 @@ const login = async (state, credentials)=>{
         toast.success("Logged out successfully")
         socket.disconnect();
     }
-
-    // Update profile function to handle user profile updates
 
     const updateProfile = async (body)=>{
         try {
@@ -75,7 +67,6 @@ const login = async (state, credentials)=>{
         }
     }
 
-    // Connect socket function to handle socket connection and online users updates
     const connectSocket = (userData)=>{
         if(!userData || socket?.connected) return;
         const newSocket = io(backendUrl, {

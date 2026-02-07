@@ -3,7 +3,6 @@ import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import cloudinary from "../lib/cloudinary.js"
 
-// Signup a new user
 export const signup = async (req, res)=>{
     const { fullName, email, password, bio } = req.body;
 
@@ -33,7 +32,6 @@ export const signup = async (req, res)=>{
     }
 }
 
-// Controller to login a user
 export const login = async (req, res) =>{
     try {
         const { email, password } = req.body;
@@ -53,12 +51,10 @@ export const login = async (req, res) =>{
         res.json({success: false, message: error.message})
     }
 }
-// Controller to check if user is authenticated
 export const checkAuth = (req, res)=>{
     res.json({success: true, user: req.user});
 }
 
-// Controller to update user profile details
 export const updateProfile = async (req, res)=>{
     try {
         const { profilePic, bio, fullName } = req.body;
